@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block titulo %}Cambiar Contraseña - Predicción Fútbol{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-6 col-md-8 mx-auto">
+            <div class="card shadow-lg">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="bi bi-key"></i> Cambiar Contraseña
+                    </h4>
+                </div>
+                <div class="card-body p-5">
+                    <p class="text-muted mb-4">
+                        Por seguridad, ingresa tu contraseña actual y luego la nueva contraseña que deseas utilizar.
+                    </p>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+                        {% crispy form %}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

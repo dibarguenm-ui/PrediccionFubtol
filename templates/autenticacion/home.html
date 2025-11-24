@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio - Predicción Fútbol{% endblock %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            {% if user.is_authenticated %}
+                <!-- Bienvenida para usuario autenticado -->
+                <div class="card shadow-lg mb-4">
+                    <div class="card-body text-center py-5">
+                        <h1 class="card-title mb-3">
+                            <i class="bi bi-hand-thumbs-up text-success" style="font-size: 3rem;"></i>
+                        </h1>
+                        <h2>¡Bienvenido, {{ user.get_full_name }}!</h2>
+                        <p class="lead text-muted mt-3">
+                            Estamos listos para tus predicciones de fútbol de la Liga BetPlay
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Estadísticas del usuario -->
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">
+                                    <i class="bi bi-graph-up text-info"></i> Mis Predicciones
+                                </h5>
+                                <h2>{{ user.total_predicciones }}</h2>
+                                <p class="text-muted">Total realizadas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <h5 class="card-title">
+                                    <i class="bi bi-star text-warning"></i> Estado
+                                </h5>
+                                <h2>
+                                    {% if user.es_premium %}
+                                        <span class="badge bg-success">Premium</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">Regular</span>
+                                    {% endif %}
+                                </h2>
+                                <p class="text-muted">Tipo de cuenta</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Acciones rápidas -->
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Acciones Rápidas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <a href="{% url 'autenticacion:perfil' %}" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-person-circle"></i> Ver Mi Perfil
+                                </a>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <a href="{% url 'autenticacion:cambiar_contrasena' %}" class="btn btn-outline-warning w-100">
+                                    <i class="bi bi-key"></i> Cambiar Contraseña
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            {% else %}
+                <!-- Página de inicio para usuario no autenticado -->
+                <div class="card shadow-lg">
+                    <div class="card-body py-5">
+                        <h1 class="card-title text-center mb-4">
+                            <i class="bi bi-football" style="font-size: 3rem; color: #0d6efd;"></i>
+                        </h1>
+                        <h2 class="text-center mb-3">Predicción Fútbol - Liga BetPlay</h2>
+                        <p class="text-center lead text-muted mb-4">
+                            Realiza predicciones inteligentes de los partidos de la Liga BetPlay y demuestra tu conocimiento del fútbol
+                        </p>
+
+                        <hr class="my-4">
+
+                        <div class="row text-center mb-4">
+                            <div class="col-md-4 mb-3">
+                                <div class="feature-box p-3">
+                                    <i class="bi bi-lightning-charge text-warning" style="font-size: 2rem;"></i>
+                                    <h5 class="mt-2">Predicciones Rápidas</h5>
+                                    <p class="text-muted small">Crea predicciones al instante</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="feature-box p-3">
+                                    <i class="bi bi-graph-up text-success" style="font-size: 2rem;"></i>
+                                    <h5 class="mt-2">Estadísticas Detalladas</h5>
+                                    <p class="text-muted small">Seguimiento de tu desempeño</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="feature-box p-3">
+                                    <i class="bi bi-trophy text-info" style="font-size: 2rem;"></i>
+                                    <h5 class="mt-2">Competición</h5>
+                                    <p class="text-muted small">Compite con otros usuarios</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <a href="{% url 'autenticacion:login' %}" class="btn btn-primary w-100 py-2">
+                                    <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                                </a>
+                            </div>
+                            <div class="col-md-6">
+                                <a href="{% url 'autenticacion:registro' %}" class="btn btn-success w-100 py-2">
+                                    <i class="bi bi-person-plus"></i> Registrarse Ahora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
